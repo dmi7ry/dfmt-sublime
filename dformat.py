@@ -43,7 +43,7 @@ class dformat(sublime_plugin.TextCommand):
         text = self.view.substr(all_text)
 
         # save text
-        f = open(name, "w")
+        f = open(name, "w", encoding="utf-8")
         f.write(text)
         f.close()
 
@@ -54,7 +54,7 @@ class dformat(sublime_plugin.TextCommand):
             self.view.erase(edit, all_text)
 
             #read new text
-            f = open(name)
+            f = open(name, encoding="utf-8")
             formated = f.read()
             f.close()
 
